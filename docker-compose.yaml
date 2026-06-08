@@ -9,4 +9,16 @@ services:
     ports:
     - 443:443
     - 9527:9527
+    environment:
+      # 域名转发规则，两种写法可混用，单行即可：
+      #   写法 A：编号变量，每个一条
+      #     FORWARD_1: "xxx1.com=>1.2.3.4:443"
+      #     FORWARD_2: "xxx2.com=>5.6.7.8:8443"
+      #   写法 B：单变量逗号分隔多条
+      #     FORWARD: "xxx1.com=>1.2.3.4:443,xxx2.com=>5.6.7.8:8443"
+      # 域名与目标之间用 '=>' / '->' / '=' / 空格 均可；以 '.' 开头可通配子域。
+      # FORWARD: "example.com=>10.0.0.10:8443,.test.com=>192.168.1.100:443"
+      # 未命中规则时的默认目标，缺省为原样透传到 SNI 域名的 443 端口。
+      # DEFAULT_TARGET: "$$ssl_preread_server_name:443"
+    - TZ=Asia/Shanghai
   
